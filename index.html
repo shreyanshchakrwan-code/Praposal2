@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hey Cutie 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#6b0f2b;
+    --crimson:#b3123f;
+    --rosegold:#cf9d6f;
+    --rosegold-light:#e8c9a0;
+    --blush:#f7dfe4;
+    --cream:#fffaf6;
+    --ink:#3a1420;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{
+    height:100%;
+    background:
+      radial-gradient(circle at 18% 12%, #f9e6e9 0%, transparent 42%),
+      radial-gradient(circle at 88% 85%, #f3d4d9 0%, transparent 48%),
+      linear-gradient(165deg, var(--cream) 0%, var(--blush) 100%);
+    font-family:'Poppins', sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* faint lace-like dot texture for a premium paper feel */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:radial-gradient(rgba(107,15,43,0.05) 1px, transparent 1px);
+    background-size:26px 26px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  #heart-field{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+  }
+  .bg-heart{
+    position:absolute;
+    bottom:-10%;
+    font-size:20px;
+    opacity:0;
+    animation:float-up linear infinite;
+    filter:drop-shadow(0 2px 6px rgba(107,15,43,0.15));
+  }
+  @keyframes float-up{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg) scale(0.8); opacity:0; }
+    12%{ opacity:0.55; }
+    88%{ opacity:0.45; }
+    100%{ transform:translateY(-118vh) translateX(var(--drift,20px)) rotate(20deg) scale(1); opacity:0; }
+  }
+
+  .sparkle{
+    position:absolute;
+    width:4px;height:4px;
+    border-radius:50%;
+    background:var(--rosegold-light);
+    opacity:0;
+    animation:twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0; transform:scale(0.5); }
+    50%{ opacity:0.9; transform:scale(1.4); }
+  }
+
+  /* ===== ENVELOPE INTRO ===== */
+  #envelope-screen{
+    position:fixed;
+    inset:0;
+    z-index:20;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(165deg, var(--cream) 0%, var(--blush) 100%);
+    transition:opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #envelope-screen.hidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .envelope-wrap{
+    text-align:center;
+  }
+  .envelope{
+    position:relative;
+    width:min(280px, 70vw);
+    aspect-ratio:3/2;
+    margin:0 auto 2rem;
+    cursor:pointer;
+    filter:drop-shadow(0 25px 40px -15px rgba(107,15,43,0.4));
+  }
+  .env-body{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(160deg, #ffffff, #fdf1f3);
+    border:1px solid var(--rosegold);
+    border-radius:6px;
+  }
+  .env-flap{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:55%;
+    background:linear-gradient(160deg, #fdeef1, #f8dde3);
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    border-radius:6px 6px 0 0;
+    transform-origin:top;
+    transition:transform 0.7s cubic-bezier(0.6,-0.1,0.3,1.3);
+    z-index:2;
+    border:1px solid var(--rosegold);
+    border-bottom:none;
+  }
+  .envelope.open .env-flap{
+    transform:rotateX(180deg);
+  }
+  .env-seal{
+    position:absolute;
+    top:38%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:44px;height:44px;
+    background:radial-gradient(circle at 35% 30%, var(--crimson), var(--maroon));
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+    color:var(--rosegold-light);
+    z-index:3;
+    box-shadow:0 4px 10px rgba(107,15,43,0.4);
+    transition:transform 0.4s ease, opacity 0.4s ease;
+  }
+  .envelope.open .env-seal{
+    transform:translate(-50%,-50%) scale(0);
+    opacity:0;
+  }
+  .env-letter{
+    position:absolute;
+    left:8%;
+    right:8%;
+    bottom:6%;
+    height:60%;
+    background:linear-gradient(180deg, #fffdfb, #fff6f4);
+    border:1px solid rgba(207,157,111,0.4);
+    border-radius:4px;
+    transform:translateY(0);
+    transition:transform 0.6s cubic-bezier(0.2,0.8,0.3,1) 0.15s;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Dancing Script', cursive;
+    color:var(--maroon);
+    font-size:clamp(0.85rem, 3vw, 1.1rem);
+    text-align:center;
+    padding:0.5rem;
+  }
+  .envelope.open .env-letter{
+    transform:translateY(-38%);
+  }
+  .envelope-hint{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--maroon);
+    opacity:0.75;
+    letter-spacing:0.02em;
+  }
+  .envelope-hint .tap{
+    display:inline-block;
+    animation:tap-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes tap-pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.12); }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:8vh 6vw 10vh;
+    text-align:center;
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 1s ease, transform 1s ease;
+  }
+  main.revealed{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.1rem, 2.6vw, 1.4rem);
+    letter-spacing:0.08em;
+    color:var(--rosegold);
+    text-transform:uppercase;
+    margin-bottom:0.6rem;
+  }
+
+  h1{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:clamp(2.6rem, 8vw, 5.2rem);
+    line-height:1.05;
+    color:var(--ink);
+  }
+  h1 .shimmer{
+    font-style:normal;
+    background:linear-gradient(100deg, var(--maroon) 20%, var(--rosegold-light) 40%, var(--crimson) 55%, var(--maroon) 75%);
+    background-size:250% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:shimmer 4.5s linear infinite;
+    position:relative;
+  }
+  @keyframes shimmer{
+    to{ background-position:-250% center; }
+  }
+
+  .rule{
+    width:64px;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--rosegold), transparent);
+    margin:1.6rem auto;
+  }
+
+  #line-box{
+    min-height:3.4em;
+    max-width:560px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(1.15rem, 2.8vw, 1.45rem);
+    font-style:italic;
+    line-height:1.6;
+    color:var(--ink);
+    opacity:0.9;
+  }
+  #line-box .cursor{
+    display:inline-block;
+    width:2px;
+    height:1em;
+    background:var(--crimson);
+    margin-left:2px;
+    vertical-align:-0.1em;
+    animation:blink 0.9s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  #reveal-area{
+    margin-top:2.6rem;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1.5rem;
+  }
+
+  #reason-btn{
+    font-family:'Poppins',sans-serif;
+    font-weight:500;
+    font-size:0.95rem;
+    letter-spacing:0.03em;
+    padding:0.95rem 2.3rem;
+    border-radius:999px;
+    border:1px solid var(--rosegold);
+    background:linear-gradient(135deg, #fffaf7, #fdf1f3);
+    color:var(--maroon);
+    cursor:pointer;
+    transition:transform 0.18s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+  }
+  #reason-btn:hover{
+    background:linear-gradient(135deg, var(--maroon), var(--crimson));
+    color:#fbe9ec;
+    box-shadow:0 14px 30px -10px rgba(107,15,43,0.5);
+    transform:translateY(-2px);
+  }
+  #reason-btn:focus-visible{
+    outline:2px solid var(--rosegold);
+    outline-offset:3px;
+  }
+  #reason-btn:active{ transform:translateY(0) scale(0.98); }
+
+  #tally{
+    position:relative;
+    width:min(340px, 86vw);
+    padding:1.9rem 1.6rem 1.6rem;
+    background:rgba(255,255,255,0.5);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(207,157,111,0.35);
+    border-radius:18px;
+    box-shadow:0 24px 48px -22px rgba(107,15,43,0.35);
+  }
+  #tally::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:18px;
+    padding:1px;
+    background:linear-gradient(135deg, var(--rosegold-light), transparent 40%, transparent 60%, var(--rosegold));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    pointer-events:none;
+  }
+  #tally .label{
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--rosegold);
+    margin-bottom:0.7rem;
+  }
+  #reason-text{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:1.15rem;
+    line-height:1.55;
+    min-height:2.6em;
+    color:var(--ink);
+    opacity:0;
+    transform:translateY(6px);
+    transition:opacity 0.45s ease, transform 0.45s ease;
+  }
+  #reason-text.show{ opacity:1; transform:translateY(0); }
+
+  #dots{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin-top:1.1rem;
+  }
+  #dots span{
+    width:6px; height:6px; border-radius:50%;
+    background:rgba(107,15,43,0.2);
+    transition:background 0.3s ease, transform 0.3s ease;
+  }
+  #dots span.active{
+    background:var(--crimson);
+    transform:scale(1.3);
+  }
+
+  #finale{
+    margin-top:1.4rem;
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:1.3rem;
+    color:var(--maroon);
+    max-width:400px;
+    opacity:0;
+    height:0;
+    overflow:hidden;
+    transition:opacity 0.6s ease;
+  }
+  #finale.show{ opacity:1; height:auto; margin-top:1.4rem; }
+
+  #options-wrap{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:0.7rem;
+    margin-top:0.4rem;
+  }
+  .option-btn{
+    font-family:'Poppins',sans-serif;
+    font-weight:500;
+    font-size:0.86rem;
+    padding:0.65rem 1.3rem;
+    border-radius:999px;
+    border:1px solid var(--rosegold);
+    background:linear-gradient(135deg, #fffaf7, #fdf1f3);
+    color:var(--maroon);
+    cursor:pointer;
+    transition:transform 0.16s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+  }
+  .option-btn:hover:not(:disabled){
+    background:linear-gradient(135deg, var(--maroon), var(--crimson));
+    color:#fbe9ec;
+    box-shadow:0 10px 22px -8px rgba(107,15,43,0.5);
+    transform:translateY(-2px);
+  }
+  .option-btn:focus-visible{
+    outline:2px solid var(--rosegold);
+    outline-offset:3px;
+  }
+  .option-btn:disabled{
+    opacity:0.4;
+    cursor:default;
+  }
+  .option-btn.picked{
+    background:linear-gradient(135deg, var(--maroon), var(--crimson));
+    color:#fbe9ec;
+    opacity:1;
+  }
+
+  #reaction-text{
+    margin-top:0.9rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.02rem;
+    color:var(--crimson);
+    min-height:1.4em;
+    opacity:0;
+    transform:translateY(4px);
+    transition:opacity 0.4s ease, transform 0.4s ease;
+  }
+  #reaction-text.show{ opacity:0.95; transform:translateY(0); }
+
+  #restart-btn{
+    display:none;
+    font-family:'Poppins',sans-serif;
+    font-weight:500;
+    font-size:0.95rem;
+    letter-spacing:0.03em;
+    padding:0.95rem 2.3rem;
+    border-radius:999px;
+    border:1px solid var(--rosegold);
+    background:linear-gradient(135deg, #fffaf7, #fdf1f3);
+    color:var(--maroon);
+    cursor:pointer;
+    transition:transform 0.18s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+  }
+  #restart-btn:hover{
+    background:linear-gradient(135deg, var(--maroon), var(--crimson));
+    color:#fbe9ec;
+    box-shadow:0 14px 30px -10px rgba(107,15,43,0.5);
+    transform:translateY(-2px);
+  }
+  #restart-btn.show{ display:inline-block; }
+
+  footer{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    padding:1.6rem 0 2.2rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    color:var(--rosegold);
+    opacity:0.8;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-heart, .sparkle{ animation:none; display:none; }
+    main{ transition:none; }
+    .shimmer{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="heart-field"></div>
+
+<div id="envelope-screen">
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope">
+      <div class="env-letter">ek chhoti si baat<br>kehni hai...</div>
+      <div class="env-flap"></div>
+      <div class="env-seal">♥</div>
+      <div class="env-body"></div>
+    </div>
+    <div class="envelope-hint"><span class="tap">✦</span> tap to open <span class="tap">✦</span></div>
+  </div>
+</div>
+
+<main id="main-content">
+  <div class="eyebrow">psst&nbsp;&nbsp;·&nbsp;&nbsp;ek minute</div>
+  <h1>Hey <span class="shimmer">Cutie</span> 💕</h1>
+  <div class="rule"></div>
+
+  <div id="line-box"><span id="typed"></span><span class="cursor"></span></div>
+
+  <div id="reveal-area">
+    <div id="tally">
+      <div class="label">sawaal <span id="count">1</span> / 8</div>
+      <div id="reason-text"></div>
+      <div id="options-wrap"></div>
+      <div id="reaction-text"></div>
+      <div id="dots"></div>
+      <div id="finale"></div>
+    </div>
+    <button id="restart-btn">Phir se shuru karo 💫</button>
+  </div>
+</main>
+
+<footer>made with a little too much 💗 for you</footer>
+
+<script>
+  // ===== background hearts + sparkles =====
+  const field = document.getElementById('heart-field');
+  const heartChars = ['💗','💕','❤','🩷'];
+
+  function spawnHearts(n){
+    for(let i=0;i<n;i++){
+      const el = document.createElement('span');
+      el.className = 'bg-heart';
+      el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      const left = Math.random()*100;
+      const dur = 11 + Math.random()*10;
+      const delay = Math.random()*14;
+      const size = 14 + Math.random()*20;
+      const drift = (Math.random()*80 - 40) + 'px';
+      el.style.left = left + 'vw';
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = delay + 's';
+      el.style.fontSize = size + 'px';
+      el.style.setProperty('--drift', drift);
+      field.appendChild(el);
+    }
+  }
+  function spawnSparkles(n){
+    for(let i=0;i<n;i++){
+      const el = document.createElement('span');
+      el.className = 'sparkle';
+      el.style.left = (Math.random()*100) + 'vw';
+      el.style.top = (Math.random()*100) + 'vh';
+      el.style.animationDuration = (2 + Math.random()*3) + 's';
+      el.style.animationDelay = (Math.random()*4) + 's';
+      field.appendChild(el);
+    }
+  }
+  spawnHearts(16);
+  spawnSparkles(22);
+
+  // ===== envelope intro =====
+  const envelope = document.getElementById('envelope');
+  const envelopeScreen = document.getElementById('envelope-screen');
+  const mainContent = document.getElementById('main-content');
+  let introStarted = false;
+
+  function openEnvelope(){
+    if(envelope.classList.contains('open')) return;
+    envelope.classList.add('open');
+    setTimeout(() => {
+      envelopeScreen.classList.add('hidden');
+      mainContent.classList.add('revealed');
+      if(!introStarted){
+        introStarted = true;
+        setTimeout(() => typeIntro(() => renderQuestion(0)), 300);
+      }
+    }, 750);
+  }
+  envelope.addEventListener('click', openEnvelope);
+  envelope.addEventListener('keypress', (e) => { if(e.key === 'Enter' || e.key === ' ') openEnvelope(); });
+
+  // ===== typewriter intro line =====
+  const introLine = "Bas ye batane aaya hoon ki tum bohot special ho.";
+  const typedEl = document.getElementById('typed');
+  let ti = 0;
+  function typeIntro(onDone){
+    if(ti <= introLine.length){
+      typedEl.textContent = introLine.slice(0, ti);
+      ti++;
+      setTimeout(() => typeIntro(onDone), 32);
+    } else if(onDone){
+      onDone();
+    }
+  }
+
+  // ===== questions + answers flow =====
+  const questions = [
+    { q:"Do you love me? 🥺", options:[
+        {label:"Bahut zyada 🥰", reply:"Yehi sunna tha... 💕"},
+        {label:"Thoda thoda 😏", reply:"Thoda bhi kaafi hai mere liye 🥺"}
+      ]},
+    { q:"Kya tumhe bhi mera intezaar rehta hai?", options:[
+        {label:"Haan hamesha ⏳", reply:"Toh main bhi wait karta rahunga 🤍"},
+        {label:"Kabhi kabhi 😌", reply:"Kabhi kabhi bhi chalega 😊"}
+      ]},
+    { q:"Sach batao, tum bhi thoda sochti ho mere baare mein?", options:[
+        {label:"Bahut sochti hoon 🙈", reply:"Same here, din bhar 😳"},
+        {label:"Thoda sa 😉", reply:"Thoda sa hi sahi 💗"}
+      ]},
+    { q:"Kya main tumhare din ka best part hoon?", options:[
+        {label:"Obviously 💗", reply:"Best answer ever 😍"},
+        {label:"Ek acha part 😄", reply:"Chalta hai, upgrade kar dunga khud ko 😅"}
+      ]},
+    { q:"Promise karogi hamesha aise hi hasti rahogi?", options:[
+        {label:"Pakka promise 🤙", reply:"Deal! 🤍"},
+        {label:"Koshish karungi 😊", reply:"Bas itna hi kaafi hai 🥹"}
+      ]},
+    { q:"Kya tumhe pata hai tum kitni special ho?", options:[
+        {label:"Ab pata chal gaya 😳", reply:"Ab hamesha yaad rakhna 💫"},
+        {label:"Nahi, batao na 🥹", reply:"Bohot zyada special ho, pakka 💖"}
+      ]},
+    { q:"Mujhe miss karti ho kya thoda thoda?", options:[
+        {label:"Bohot miss karti hoon 🥺", reply:"Main bhi utna hi 🫂"},
+        {label:"Thoda thoda 😊", reply:"Chalo thoda toh sahi 💕"}
+      ]},
+    { q:"Toh... will you forever be mine? 💍✨", options:[
+        {label:"Hamesha ke liye 💍", reply:null},
+        {label:"Yes forever 🤍", reply:null}
+      ]}
+  ];
+
+  const reasonText = document.getElementById('reason-text');
+  const optionsWrap = document.getElementById('options-wrap');
+  const reactionText = document.getElementById('reaction-text');
+  const countEl = document.getElementById('count');
+  const dotsWrap = document.getElementById('dots');
+  const finale = document.getElementById('finale');
+  const restartBtn = document.getElementById('restart-btn');
+
+  questions.forEach((_, i) => {
+    const d = document.createElement('span');
+    if(i === 0) d.classList.add('active');
+    dotsWrap.appendChild(d);
+  });
+
+  let qIdx = 0;
+
+  function renderQuestion(i){
+    const item = questions[i];
+    countEl.textContent = i + 1;
+    [...dotsWrap.children].forEach((d, di) => d.classList.toggle('active', di === i));
+
+    reasonText.classList.remove('show');
+    reactionText.classList.remove('show');
+    optionsWrap.innerHTML = '';
+
+    setTimeout(() => {
+      reasonText.textContent = item.q;
+      reasonText.classList.add('show');
+
+      item.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'option-btn';
+        b.textContent = opt.label;
+        b.addEventListener('click', () => handleAnswer(i, b, opt));
+        optionsWrap.appendChild(b);
+      });
+    }, 180);
+  }
+
+  function handleAnswer(i, clickedBtn, opt){
+    [...optionsWrap.children].forEach(b => b.disabled = true);
+    clickedBtn.classList.add('picked');
+
+    if(i === questions.length - 1){
+      reactionText.classList.remove('show');
+      setTimeout(() => {
+        optionsWrap.style.display = 'none';
+        finale.textContent = "Yayy! ab tum officially mera cutie ho forever 💍🤍";
+        finale.classList.add('show');
+        restartBtn.classList.add('show');
+      }, 500);
+      return;
+    }
+
+    setTimeout(() => {
+      reactionText.textContent = opt.reply;
+      reactionText.classList.add('show');
+    }, 200);
+
+    setTimeout(() => {
+      qIdx = i + 1;
+      renderQuestion(qIdx);
+    }, 1500);
+  }
+
+  restartBtn.addEventListener('click', () => {
+    qIdx = 0;
+    optionsWrap.style.display = 'flex';
+    finale.classList.remove('show');
+    restartBtn.classList.remove('show');
+    renderQuestion(0);
+  });
+
+</script>
+
+</body>
+</html>
